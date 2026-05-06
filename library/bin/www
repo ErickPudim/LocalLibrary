@@ -18,7 +18,7 @@ app.set('port', port);
 // Set up mongoose connection
 const mongoose = require("mongoose");
 
-const mongoDB = "mongodb+srv://ericksouzap56_DB_web3:<password>@cluster0.s9nmrgy.mongodb.net/?appName=Cluster0";
+const mongoDB = "mongodb+srv://ericksouzap56_DB_web3:qWHdSIJjn8ifmb8L@cluster0.s9nmrgy.mongodb.net/?appName=Cluster0";
 
 async function connectMongoose() {
   await mongoose.connect(mongoDB);

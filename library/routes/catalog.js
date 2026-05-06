@@ -5,6 +5,7 @@ const book_controller = require("../controllers/bookController");
 const author_controller = require("../controllers/authorController");
 const genre_controller = require("../controllers/genreController");
 const book_instance_controller = require("../controllers/bookinstanceController");
+const food_controller = require("../controllers/foodController");
 
 const router = express.Router();
 
@@ -132,5 +133,31 @@ router.get("/bookinstance/:id", book_instance_controller.bookinstance_detail);
 
 // GET request for list of all BookInstance.
 router.get("/bookinstances", book_instance_controller.bookinstance_list);
+
+/// FOOD ROUTES ///
+
+// GET request for creating Food. NOTE This must come before route for id (i.e. display food).
+router.get("/food/create", food_controller.food_create_get);
+
+// POST request for creating Food.
+router.post("/food/create", food_controller.food_create_post);
+
+// GET request to delete Food.
+router.get("/food/:id/delete", food_controller.food_delete_get);
+
+// POST request to delete Food.
+router.post("/food/:id/delete", food_controller.food_delete_post);
+
+// GET request to update Food.
+router.get("/food/:id/update", food_controller.food_update_get);
+
+// POST request to update Food.
+router.post("/food/:id/update", food_controller.food_update_post);
+
+// GET request for one Food.
+router.get("/food/:id", food_controller.food_detail);
+
+// GET request for list of all Foods.
+router.get("/foods", food_controller.food_list);
 
 module.exports = router;
